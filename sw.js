@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.0.1';
+const APP_VERSION = 'v1.0.2';
 const CACHE_NAME = 'chi-tieu-pwa-' + APP_VERSION;
 const ASSETS = [
   './',
@@ -32,6 +32,11 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Bypass cache completely for update-check requests
+  if (event.request.url.includes('nocache=')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {
