@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Chi Tiêu & Sao Kê PDF</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --warning: #D97706;
+      --warning-soft: #FFFBEB;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --zalo: #0068FF;
+      --zalo-bubble: #E5EFFF;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Compact Header */
+    .topbar {
+      height: 46px;
+      flex-shrink: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 6px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .top-btn:active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .top-btn.primary {
+      background: var(--primary);
+    }
+
+    .top-btn.icon-only {
+      width: 30px;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #F59E0B;
+      color: #0F172A;
+      font-size: 9px;
+      font-weight: 800;
+      min-width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    /* Compact Summary Card */
+    .summary-wrap {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px 6px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .balance-block {
+      min-width: 0;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .balance-value {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: var(--success);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .balance-value.negative {
+      color: var(--danger);
+    }
+
+    .summary-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .income-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .income-pill:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .toggle-summary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .progress-fill.warn {
+      background: var(--warning);
+    }
+
+    .progress-fill.over {
+      background: var(--danger);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .summary-strip.collapsed {
+      display: none;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .mini-stat.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mini-stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-stat-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* Status / Error Banner */
+    .status-banner {
+      display: none;
+      flex-shrink: 0;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-banner.show {
+      display: flex;
+    }
+
+    .status-banner.info {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-bottom: 1px solid #BFDBFE;
+    }
+
+    .status-banner.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-bottom: 1px solid #FECACA;
+    }
+
+    /* Compact Tabs */
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 8px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-pill {
+      font-size: 10px;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #475569;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .tab-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Filter subbar (for bank filter in installments/expenses) */
+    .subbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 4px;
+      gap: 6px;
+      background: var(--bg);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .subbar-info {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Scrollable Main List */
+    .list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px 84px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.15s;
+    }
+
+    .tx-card.excluded {
+      opacity: 0.52;
+      background: #F8FAFC;
+    }
+
+    .tx-check {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .tx-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tx-row1 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tx-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-card.excluded .tx-name {
+      text-decoration: line-through;
+    }
+
+    .tx-amount {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tx-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tx-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tag-shinhan {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .tag-sc {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .tag-other {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .tag-term {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .tag-note {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .tx-del {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 15px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tx-del:active {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .empty-desc {
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: max(16px, calc(50% - 264px));
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+      background: var(--primary-dark);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 14px;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-backdrop.center .modal-sheet {
+      border-radius: 16px;
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-close {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-zalo {
+      background: var(--zalo);
+      border-color: var(--zalo);
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Review Modal Specifics */
+    .review-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .r-stat {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .r-stat.inc {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .r-stat.exc {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .review-item.excluded {
+      background: #F8FAFC;
+      opacity: 0.65;
+    }
+
+    .review-swap-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .raw-box {
+      display: none;
+      margin-bottom: 8px;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 8px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .raw-box.show {
+      display: block;
+    }
+
+    /* Password Manager */
+    .pwd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 6px;
+      background: var(--surface-2);
+    }
+
+    .pwd-bank {
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .pwd-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Zalo Preview */
+    .zalo-chat-bg {
+      background: #DCE7F5;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .zalo-bubble {
+      background: var(--zalo-bubble);
+      border: 1px solid #C5DCFF;
+      border-radius: 12px 12px 4px 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 44vh;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .check-inline input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">💰 Chi Tiêu</div>
+      <div class="topbar-actions">
+        <button type="button" class="top-btn primary" id="btnPickPdf">+ PDF</button>
+        <button type="button" class="top-btn icon-only" id="btnPasteText" title="Dán text sao kê">📋</button>
+        <button type="button" class="top-btn icon-only" id="btnOpenPasswords" title="Mật khẩu PDF theo ngân hàng">
+          🔑<span class="badge-count" id="pwdBadge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="top-btn icon-only" id="btnOpenExport" title="Xuất kết quả chuẩn Zalo">📤</button>
+        <button type="button" class="top-btn icon-only" id="btnNewMonth" title="Sang tháng mới">↻</button>
+      </div>
+      <input type="file" id="pdfFileInput" class="hidden-input" accept="application/pdf,.pdf" />
+    </header>
+
+    <!-- Compact Summary -->
+    <section class="summary-wrap">
+      <div class="summary-top">
+        <div class="balance-block">
+          <div class="balance-label">
+            <span>Còn lại</span>
+            <span id="spentRatioLabel">0% đã chi</span>
+          </div>
+          <div class="balance-value" id="remainingVal">0đ</div>
+        </div>
+        <div class="summary-right">
+          <button type="button" class="income-pill" id="btnEditIncome">
+            Thu: <strong id="incomeVal">0đ</strong> ✎
+          </button>
+          <button type="button" class="toggle-summary-btn" id="btnToggleSummary" title="Thu gọn / Mở rộng">▾</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="summary-strip" id="summaryStrip">
+        <button type="button" class="mini-stat active" data-switch-tab="installment">
+          <div class="mini-stat-label"><span>Trả góp</span><span id="statInstCount">0</span></div>
+          <div class="mini-stat-val" id="statInstVal">0đ</div>
+        </button>
+        <button type="button" class="mini-stat" data-switch-tab="expense">
+          <div class="mini-stat-label"><span>Chi tiêu</span><span id="statExpCount">0</span></div>
+          <div class="mini-stat-val" id="statExpVal">0đ</div>
+        </button>
+        <button type="button" class="mini-stat" data-switch-tab="fixed">
+          <div class="mini-stat-label"><span>Cố định</span><span id="statFixCount">0</span></div>
+          <div class="mini-stat-val" id="statFixVal">0đ</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status / Error Banner -->
+    <div class="status-banner" id="statusBanner">
+      <span id="statusBannerText"></span>
+      <button type="button" class="modal-close" id="btnCloseBanner" style="width:22px;height:22px;font-size:13px;">✕</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar" id="tabsBar">
+      <button type="button" class="tab-btn active" data-tab="installment">
+        Trả góp <span class="tab-pill" id="tabInstBadge">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="expense">
+        Chi tiêu <span class="tab-pill" id="tabExpBadge">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="fixed">
+        Cố định <span class="tab-pill" id="tabFixBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- Filter Subbar -->
+    <div class="subbar" id="subbar">
+      <div class="filter-chips" id="bankFilterChips">
+        <button type="button" class="chip active" data-bank-filter="ALL">Tất cả</button>
+        <button type="button" class="chip" data-bank-filter="Shinhan">Shinhan</button>
+        <button type="button" class="chip" data-bank-filter="Standard Chartered">Standard Chartered</button>
+        <button type="button" class="chip" data-bank-filter="Khác">Khác</button>
+      </div>
+      <div class="subbar-info" id="subbarInfo">Tổng: 0đ</div>
+    </div>
+
+    <!-- Main Scrollable List -->
+    <main class="list-container" id="mainList"></main>
+
+    <!-- Floating Action Button -->
+    <button type="button" class="fab" id="btnFabAdd" title="Thêm khoản mới">+</button>
+  </div>
+
+  <!-- Modal: Edit Income -->
+  <div class="modal-backdrop center" id="modalIncome">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">Ngân sách / Thu nhập tháng</h3>
+        <button type="button" class="modal-close" data-close-modal="modalIncome">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="inputIncome">Tổng thu nhập (VNĐ)</label>
+          <input type="text" inputmode="numeric" id="inputIncome" class="form-input" placeholder="Ví dụ: 30.000.000" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalIncome">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnSaveIncome">Lưu thu nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Manual Item -->
+  <div class="modal-backdrop center" id="modalAddItem">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="addModalTitle">Thêm khoản mới</h3>
+        <button type="button" class="modal-close" data-close-modal="modalAddItem">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="addItemType">Loại khoản chi</label>
+          <select id="addItemType" class="form-select">
+            <option value="expense">Chi tiêu phát sinh</option>
+            <option value="installment">Trả góp</option>
+            <option value="fixed">Chi cố định hàng tháng</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addItemName">Tên khoản chi</label>
+          <input type="text" id="addItemName" class="form-input" placeholder="Ví dụ: Tiền nhà, Shopee, Ăn uống..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="addItemAmount">Số tiền (VNĐ)</label>
+            <input type="text" inputmode="numeric" id="addItemAmount" class="form-input" placeholder="500.000" />
+          </div>
+          <div class="form-group" id="addTermWrap" style="display:none;">
+            <label class="form-label" for="addItemTerm">Kỳ trả góp (tùy chọn)</label>
+            <input type="text" id="addItemTerm" class="form-input" placeholder="VD: Kỳ 3/6" />
+          </div>
+        </div>
+        <div class="form-group" id="addBankWrap">
+          <label class="form-label" for="addItemBank">Nguồn / Ngân hàng</label>
+          <select id="addItemBank" class="form-select">
+            <option value="Nhập tay">Nhập tay</option>
+            <option value="Shinhan">Shinhan</option>
+            <option value="Standard Chartered">Standard Chartered</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalAddItem">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnSaveNewItem">Thêm vào danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: PDF Password Prompt -->
+  <div class="modal-backdrop center" id="modalPdfPassword">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">🔒 File PDF có mật khẩu</h3>
+        <button type="button" class="modal-close" data-close-modal="modalPdfPassword">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;" id="pdfPwdFilename"></div>
+        <div id="pdfPwdError" style="display:none;color:var(--danger);font-size:12px;font-weight:600;margin-bottom:8px;"></div>
+        <div class="form-group">
+          <label class="form-label" for="inputPdfPassword">Nhập mật khẩu mở file</label>
+          <div class="input-with-btn">
+            <input type="password" id="inputPdfPassword" class="form-input" placeholder="Nhập mật khẩu PDF..." autocomplete="off" />
+            <button type="button" class="btn btn-sm" id="btnTogglePdfPwd">👁</button>
+          </div>
+        </div>
+        <div id="quickSavedPwdWrap" style="display:none;margin-bottom:10px;">
+          <div class="form-label">Thử nhanh mật khẩu đã lưu:</div>
+          <div class="filter-chips" id="quickSavedPwdChips"></div>
+        </div>
+        <label class="check-inline">
+          <input type="checkbox" id="chkSavePdfPwd" checked />
+          <span>Lưu mật khẩu này theo ngân hàng</span>
+        </label>
+        <div class="form-group" id="savePwdBankWrap" style="margin-top:8px;">
+          <select id="selectSavePwdBank" class="form-select">
+            <option value="AUTO">Tự động nhận diện ngân hàng từ PDF</option>
+            <option value="Shinhan">Shinhan Bank</option>
+            <option value="Standard Chartered">Standard Chartered</option>
+            <option value="Khác">Ngân hàng khác</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalPdfPassword">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitPdfPassword">Mở khóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Password Manager -->
+  <div class="modal-backdrop" id="modalPasswordManager">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">🔑 Mật khẩu PDF theo ngân hàng</h3>
+        <button type="button" class="modal-close" data-close-modal="modalPasswordManager">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+          Mật khẩu được lưu riêng trên trình duyệt máy bạn (không bị xóa khi bấm <strong>Sang tháng mới</strong>) và tự động thử khi nạp file PDF.
+        </div>
+        <div id="savedPasswordsList"></div>
+        <div style="border-top:1px solid var(--border);margin:12px 0 10px;padding-top:10px;">
+          <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Thêm / Cập nhật mật khẩu</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pmBankSelect">Ngân hàng</label>
+              <select id="pmBankSelect" class="form-select">
+                <option value="Shinhan">Shinhan</option>
+                <option value="Standard Chartered">Standard Chartered</option>
+                <option value="CUSTOM">Ngân hàng khác...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pmPasswordInput">Mật khẩu PDF</label>
+              <input type="text" id="pmPasswordInput" class="form-input" placeholder="Nhập mật khẩu" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form-group" id="pmCustomBankWrap" style="display:none;">
+            <label class="form-label" for="pmCustomBankInput">Tên ngân hàng</label>
+            <input type="text" id="pmCustomBankInput" class="form-input" placeholder="Ví dụ: VCB, Techcombank, ACB..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btnSaveBankPassword">Lưu mật khẩu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Paste Text Fallback -->
+  <div class="modal-backdrop" id="modalPasteText">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">📋 Dán text sao kê</h3>
+        <button type="button" class="modal-close" data-close-modal="modalPasteText">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="pasteBankSelect">Chọn bộ lọc ngân hàng</label>
+          <select id="pasteBankSelect" class="form-select">
+            <option value="AUTO">Tự động nhận diện (Shinhan / Standard Chartered)</option>
+            <option value="Shinhan">Shinhan Bank</option>
+            <option value="Standard Chartered">Standard Chartered</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pasteTextArea">Nội dung sao kê</label>
+          <textarea id="pasteTextArea" class="form-textarea" rows="8" placeholder="Dán nội dung sao kê vào đây..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalPasteText">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnParsePastedText">Phân tích sao kê</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Review Parsed Statement -->
+  <div class="modal-backdrop" id="modalReview">
+    <div class="modal-sheet" style="height: 90vh;">
+      <div class="modal-header">
+        <h3 class="modal-title">Duyệt sao kê trước khi lưu</h3>
+        <button type="button" class="modal-close" data-close-modal="modalReview">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="review-toolbar">
+          <select id="reviewBankSelect" class="form-select" style="width:auto;padding:5px 8px;font-size:12px;">
+            <option value="Shinhan">Bộ lọc: Shinhan Bank</option>
+            <option value="Standard Chartered">Bộ lọc: Standard Chartered</option>
+          </select>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn btn-sm" id="btnToggleRawText">Xem text thô</button>
+            <button type="button" class="btn btn-sm" id="btnCopyRawText">Copy text</button>
+          </div>
+        </div>
+
+        <pre class="raw-box" id="reviewRawBox"></pre>
+
+        <div class="review-stats">
+          <div class="r-stat inc" id="reviewStatInc">Sẽ cộng: 0 (0đ)</div>
+          <div class="r-stat exc" id="reviewStatExc">Đã tự loại: 0</div>
+        </div>
+
+        <div class="filter-chips" id="reviewFilterChips" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-review-filter="ALL">Tất cả</button>
+          <button type="button" class="chip" data-review-filter="INCLUDED">Sẽ cộng</button>
+          <button type="button" class="chip" data-review-filter="EXCLUDED">Đã loại</button>
+        </div>
+
+        <div id="reviewList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalReview">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnImportReview">Lưu vào tháng hiện tại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Export Zalo Text -->
+  <div class="modal-backdrop" id="modalExport">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">📤 Xuất kết quả chuẩn Zalo</h3>
+        <button type="button" class="modal-close" data-close-modal="modalExport">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-chips" id="exportModeChips">
+          <button type="button" class="chip active" data-export-mode="zalo">Chi tiết Zalo</button>
+          <button type="button" class="chip" data-export-mode="compact">Gọn 1 dòng</button>
+          <button type="button" class="chip" data-export-mode="summary">Chỉ tóm tắt</button>
+        </div>
+        <label class="check-inline">
+          <input type="checkbox" id="chkExportExcluded" />
+          <span>Kèm các khoản đã bỏ chọn</span>
+        </label>
+        <div class="zalo-chat-bg">
+          <div class="zalo-bubble" id="exportPreview"></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnDownloadTxt">💾 Tải .txt</button>
+        <button type="button" class="btn" id="btnShareText" style="display:none;">📤 Chia sẻ</button>
+        <button type="button" class="btn btn-zalo" id="btnCopyZalo" style="flex:1;">📋 Copy dán Zalo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: New Month Confirm -->
+  <div class="modal-backdrop center" id="modalNewMonth">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">↻ Sang tháng mới</h3>
+        <button type="button" class="modal-close" data-close-modal="modalNewMonth">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 8px;font-size:13px;">Thao tác này sẽ:</p>
+        <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-muted);line-height:1.55;">
+          <li><strong>Xóa</strong> các khoản Chi tiêu và Trả góp của tháng cũ.</li>
+          <li><strong>Giữ nguyên</strong> Thu nhập, danh sách Chi cố định và Mật khẩu PDF đã lưu.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalNewMonth">Hủy</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmNewMonth">Xác nhận sang tháng mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STATE_KEY = 'monthly_expense_tracker_v3';
+    const PWD_KEY = 'pdf_bank_passwords_v1';
+
+    const PDFJS_CDNS = [
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+      'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+    ];
+
+    let state = {
+      income: 0,
+      summaryCollapsed: false,
+      activeTab: 'installment',
+      bankFilter: 'ALL',
+      items: [] // { id, type: 'installment'|'expense'|'fixed', name, amount, bank, date, term, note, included }
+    };
+
+    let savedPasswords = {}; // { "Shinhan": "xxx", "Standard Chartered": "yyy" }
+    let pdfLibPromise = null;
+    let pendingPdf = null; // { rawBytes: Uint8Array, fileName: string }
+    let reviewState = {
+      rawText: '',
+      bank: 'Shinhan',
+      filter: 'ALL',
+      items: []
+    };
+    let exportMode = 'zalo';
+    let toastTimer = null;
+
+    // ---------- Helpers ----------
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function uid() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function formatMoney(num) {
+      const n = Math.round(Number(num) || 0);
+      const sign = n < 0 ? '-' : '';
+      return sign + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
+    }
+
+    function parseMoneyInput(str) {
+      if (typeof str === 'number') return Math.round(str);
+      const cleaned = String(str || '').replace(/[^\d-]/g, '');
+      const val = parseInt(cleaned, 10);
+      return Number.isFinite(val) ? Math.abs(val) : 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (type ? ' ' + type : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.className = 'toast';
+      }, 2600);
+    }
+
+    function setBanner(msg, type) {
+      const el = $('statusBanner');
+      if (!msg) {
+        el.className = 'status-banner';
+        $('statusBannerText').textContent = '';
+        return;
+      }
+      $('statusBannerText').textContent = msg;
+      el.className = 'status-banner show ' + (type || 'info');
+    }
+
+    function openModal(id) {
+      const el = $(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const el = $(id);
+      if (el) el.classList.remove('open');
+    }
+
+    // ---------- Storage ----------
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.income = Number(parsed.income) || 0;
+            state.summaryCollapsed = Boolean(parsed.summaryCollapsed);
+            state.activeTab = ['installment', 'expense', 'fixed'].includes(parsed.activeTab)
+              ? parsed.activeTab
+              : 'installment';
+            state.items = Array.isArray(parsed.items) ? parsed.items : [];
+          }
+        }
+      } catch (e) {
+        console.warn('Load state error:', e);
+      }
+
+      try {
+        const rawPwd = localStorage.getItem(PWD_KEY);
+        if (rawPwd) {
+          const parsedPwd = JSON.parse(rawPwd);
+          if (parsedPwd && typeof parsedPwd === 'object') {
+            savedPasswords = parsedPwd;
+          }
+        }
+      } catch (e) {
+        console.warn('Load passwords error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify({
+          income: state.income,
+          summaryCollapsed: state.summaryCollapsed,
+          activeTab: state.activeTab,
+          items: state.items
+        }));
+      } catch (e) {
+        console.warn('Save state error:', e);
+      }
+    }
+
+    function savePasswords() {
+      try {
+        localStorage.setItem(PWD_KEY, JSON.stringify(savedPasswords));
+      } catch (e) {
+        console.warn('Save passwords error:', e);
+      }
+      renderPasswordBadge();
+    }
+
+    // ---------- Calculations & Render ----------
+    function getTotals() {
+      let inst = 0, exp = 0, fix = 0;
+      let instCount = 0, expCount = 0, fixCount = 0;
+      let instActive = 0, expActive = 0, fixActive = 0;
+
+      for (const item of state.items) {
+        const amt = Number(item.amount) || 0;
+        if (item.type === 'installment') {
+          instCount++;
+          if (item.included) { inst += amt; instActive++; }
+        } else if (item.type === 'expense') {
+          expCount++;
+          if (item.included) { exp += amt; expActive++; }
+        } else if (item.type === 'fixed') {
+          fixCount++;
+          if (item.included) { fix += amt; fixActive++; }
+        }
+      }
+
+      const totalSpent = inst + exp + fix;
+      const remaining = state.income - totalSpent;
+      return { inst, exp, fix, totalSpent, remaining, instCount, expCount, fixCount, instActive, expActive, fixActive };
+    }
+
+    function renderPasswordBadge() {
+      const count = Object.keys(savedPasswords).length;
+      const badge = $('pwdBadge');
+      if (count > 0) {
+        badge.textContent = String(count);
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function bankTagClass(bank) {
+      if (bank === 'Shinhan') return 'tag-shinhan';
+      if (bank === 'Standard Chartered') return 'tag-sc';
+      return 'tag-other';
+    }
+
+    function renderAll() {
+      const t = getTotals();
+
+      // Summary
+      const remEl = $('remainingVal');
+      remEl.textContent = formatMoney(t.remaining);
+      remEl.classList.toggle('negative', t.remaining < 0);
+
+      $('incomeVal').textContent = formatMoney(state.income);
+      const pct = state.income > 0 ? Math.round((t.totalSpent / state.income) * 100) : (t.totalSpent > 0 ? 100 : 0);
+      $('spentRatioLabel').textContent = pct + '% đã chi';
+
+      const fill = $('progressFill');
+      fill.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      fill.className = 'progress-fill' + (pct > 100 ? ' over' : pct >= 80 ? ' warn' : '');
+
+      $('statInstVal').textContent = formatMoney(t.inst);
+      $('statExpVal').textContent = formatMoney(t.exp);
+      $('statFixVal').textContent = formatMoney(t.fix);
+      $('statInstCount').textContent = t.instActive + '/' + t.instCount;
+      $('statExpCount').textContent = t.expActive + '/' + t.expCount;
+      $('statFixCount').textContent = t.fixActive + '/' + t.fixCount;
+
+      $('tabInstBadge').textContent = String(t.instCount);
+      $('tabExpBadge').textContent = String(t.expCount);
+      $('tabFixBadge').textContent = String(t.fixCount);
+
+      $('summaryStrip').classList.toggle('collapsed', state.summaryCollapsed);
+      $('btnToggleSummary').textContent = state.summaryCollapsed ? '▸' : '▾';
+
+      // Active tab styles
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+      document.querySelectorAll('.mini-stat').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.switchTab === state.activeTab);
+      });
+
+      // Bank filter visibility (hide in fixed tab)
+      const showBankFilter = state.activeTab !== 'fixed';
+      $('bankFilterChips').style.visibility = showBankFilter ? 'visible' : 'hidden';
+
+      document.querySelectorAll('#bankFilterChips .chip').forEach(function (chip) {
+        chip.classList.toggle('active', chip.dataset.bankFilter === state.bankFilter);
+      });
+
+      // Filter list items
+      const filtered = state.items.filter(function (item) {
+        if (item.type !== state.activeTab) return false;
+        if (!showBankFilter || state.bankFilter === 'ALL') return true;
+        if (state.bankFilter === 'Khác') {
+          return item.bank !== 'Shinhan' && item.bank !== 'Standard Chartered';
+        }
+        return item.bank === state.bankFilter;
+      });
+
+      const filteredSum = filtered.reduce(function (acc, it) {
+        return acc + (it.included ? (Number(it.amount) || 0) : 0);
+      }, 0);
+      $('subbarInfo').textContent = 'Đang tính: ' + formatMoney(filteredSum);
+
+      const listEl = $('mainList');
+      if (filtered.length === 0) {
+        const emptyMap = {
+          installment: {
+            icon: '🧾',
+            title: 'Chưa có khoản trả góp',
+            desc: 'Bấm "+ PDF" để nạp sao kê Shinhan / Standard Chartered hoặc bấm nút "+" bên dưới để thêm tay.'
+          },
+          expense: {
+            icon: '🛒',
+            title: 'Chưa có khoản chi tiêu',
+            desc: 'Nạp sao kê PDF ngân hàng hoặc bấm "+" để ghi nhanh khoản chi tiêu trong tháng.'
+          },
+          fixed: {
+            icon: '🏠',
+            title: 'Chưa có khoản chi cố định',
+            desc: 'Thêm tiền nhà, điện nước, internet... Danh sách này sẽ được giữ lại khi sang tháng mới.'
+          }
+        };
+        const info = emptyMap[state.activeTab];
+        listEl.innerHTML =
+          '<div class="empty-state">' +
+            '<div class="empty-icon">' + info.icon + '</div>' +
+            '<div class="empty-title">' + info.title + '</div>' +
+            '<div class="empty-desc">' + info.desc + '</div>' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (item) {
+        const tags = [];
+        if (item.bank && state.activeTab !== 'fixed') {
+          tags.push('<span class="tag ' + bankTagClass(item.bank) + '">' + escapeHtml(item.bank) + '</span>');
+        }
+        if (item.term) {
+          tags.push('<span class="tag tag-term">' + escapeHtml(item.term) + '</span>');
+        }
+        if (item.date) {
+          tags.push('<span>' + escapeHtml(item.date) + '</span>');
+        }
+        if (item.note) {
+          tags.push('<span class="tag tag-note">' + escapeHtml(item.note) + '</span>');
+        }
+
+        return (
+          '<div class="tx-card' + (item.included ? '' : ' excluded') + '" data-id="' + escapeHtml(item.id) + '">' +
+            '<input type="checkbox" class="tx-check" data-action="toggle-item" data-id="' + escapeHtml(item.id) + '"' + (item.included ? ' checked' : '') + ' />' +
+            '<div class="tx-body">' +
+              '<div class="tx-row1">' +
+                '<div class="tx-name" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</div>' +
+                '<div class="tx-amount">' + formatMoney(item.amount) + '</div>' +
+              '</div>' +
+              (tags.length ? '<div class="tx-row2"><div class="tx-meta">' + tags.join('') + '</div></div>' : '') +
+            '</div>' +
+            '<button type="button" class="tx-del" data-action="delete-item" data-id="' + escapeHtml(item.id) + '" title="Xóa">✕</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // ---------- PDF.js Loader (3 CDN Fallback, Worker Disabled) ----------
+    function loadScript(url) {
+      return new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () { reject(new Error('Không tải được: ' + url)); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function ensurePdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (pdfLibPromise) return pdfLibPromise;
+
+      pdfLibPromise = (async function () {
+        let lastErr = null;
+        for (const url of PDFJS_CDNS) {
+          try {
+            await loadScript(url);
+            if (window.pdfjsLib) {
+              return window.pdfjsLib;
+            }
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        pdfLibPromise = null;
+        throw lastErr || new Error('Không thể tải thư viện đọc PDF. Vui lòng kiểm tra mạng hoặc dùng nút Dán text.');
+      })();
+
+      return pdfLibPromise;
+    }
+
+    // ---------- PDF Reading & Auto-Unlock ----------
+    async function extractPdfTextWithPassword(rawBytes, password) {
+      const pdfjsLib = await ensurePdfJs();
+      // Clone buffer every attempt to avoid Detached ArrayBuffer error
+      const dataCopy = rawBytes.slice(0);
+      const loadingTask = pdfjsLib.getDocument({
+        data: dataCopy,
+        password: password || undefined,
+        disableWorker: true,
+        useWorkerFetch: false,
+        isEvalSupported: false
+      });
+
+      const pdf = await loadingTask.promise;
+      const pagesText = [];
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        setBanner('Đang đọc trang ' + p + '/' + pdf.numPages + '...', 'info');
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const items = content.items || [];
+
+        // Group text items by Y coordinate (line reconstruction)
+        const linesMap = [];
+        for (const it of items) {
+          const str = (it.str || '').trim();
+          if (!str) continue;
+          const x = it.transform ? it.transform[4] : 0;
+          const y = it.transform ? it.transform[5] : 0;
+
+          let line = null;
+          for (const candidate of linesMap) {
+            if (Math.abs(candidate.y - y) <= 3.5) {
+              line = candidate;
+              break;
+            }
+          }
+          if (!line) {
+            line = { y: y, parts: [] };
+            linesMap.push(line);
+          }
+          line.parts.push({ x: x, str: str });
+        }
+
+        linesMap.sort(function (a, b) { return b.y - a.y; });
+        const pageLines = linesMap.map(function (line) {
+          line.parts.sort(function (a, b) { return a.x - b.x; });
+          return line.parts.map(function (pt) { return pt.str; }).join(' ');
+        });
+        pagesText.push(pageLines.join('\n'));
+      }
+
+      return pagesText.join('\n');
+    }
+
+    function guessBankFromName(fileName) {
+      const low = String(fileName || '').toLowerCase();
+      if (low.includes('shinhan')) return 'Shinhan';
+      if (low.includes('standard') || low.includes('chartered') || low.includes('scb') || low.includes('sc_')) {
+        return 'Standard Chartered';
+      }
+      return null;
+    }
+
+    function detectBankFromText(text) {
+      const upper = String(text || '').toUpperCase();
+      if (upper.includes('SHINHAN') || upper.includes('HI-POINT') || upper.includes('FLEXI-CASH')) {
+        return 'Shinhan';
+      }
+      if (upper.includes('STANDARD CHARTERED') || upper.includes('PAYMENT RECD') || upper.includes('SC.COM')) {
+        return 'Standard Chartered';
+      }
+      return 'Standard Chartered';
+    }
+
+    async function handlePdfFile(file) {
+      if (!file) return;
+      setBanner('Đang mở file PDF...', 'info');
+      try {
+        const buf = await file.arrayBuffer();
+        const rawBytes = new Uint8Array(buf);
+        pendingPdf = { rawBytes: rawBytes, fileName: file.name };
+
+        // Step 1: Try without password
+        try {
+          const text = await extractPdfTextWithPassword(rawBytes, '');
+          setBanner('');
+          openReviewWithText(text, 'AUTO');
+          return;
+        } catch (err) {
+          const isPwdErr = err && (err.name === 'PasswordException' || String(err.message || '').toLowerCase().includes('password'));
+          if (!isPwdErr) throw err;
+        }
+
+        // Step 2: Try saved passwords automatically
+        const guessedBank = guessBankFromName(file.name);
+        const bankKeys = Object.keys(savedPasswords);
+        const orderedKeys = [];
+        if (guessedBank && savedPasswords[guessedBank]) {
+          orderedKeys.push(guessedBank);
+        }
+        for (const k of bankKeys) {
+          if (!orderedKeys.includes(k)) orderedKeys.push(k);
+        }
+
+        for (const bankKey of orderedKeys) {
+          const pwd = savedPasswords[bankKey];
+          if (!pwd) continue;
+          setBanner('Đang thử mật khẩu đã lưu (' + bankKey + ')...', 'info');
+          try {
+            const text = await extractPdfTextWithPassword(rawBytes, pwd);
+            setBanner('');
+            showToast('Đã tự mở khóa bằng mật khẩu ' + bankKey, 'success');
+            openReviewWithText(text, 'AUTO');
+            return;
+          } catch (e) {
+            // Try next saved password
+          }
+        }
+
+        // Step 3: Prompt user for password
+        setBanner('');
+        openPdfPasswordModal(file.name, '');
+      } catch (err) {
+        console.error('PDF load error:', err);
+        setBanner('Lỗi đọc PDF: ' + (err && err.message ? err.message : String(err)), 'error');
+      }
+    }
+
+    function openPdfPasswordModal(fileName, errMsg) {
+      $('pdfPwdFilename').textContent = 'File: ' + (fileName || 'sao-ke.pdf');
+      const errEl = $('pdfPwdError');
+      if (errMsg) {
+        errEl.textContent = errMsg;
+        errEl.style.display = 'block';
+      } else {
+        errEl.style.display = 'none';
+      }
+      $('inputPdfPassword').value = '';
+      $('inputPdfPassword').type = 'password';
+      $('chkSavePdfPwd').checked = true;
+      $('savePwdBankWrap').style.display = 'block';
+      $('selectSavePwdBank').value = 'AUTO';
+
+      // Quick chips for saved passwords
+      const keys = Object.keys(savedPasswords);
+      const wrap = $('quickSavedPwdWrap');
+      const chips = $('quickSavedPwdChips');
+      if (keys.length > 0) {
+        wrap.style.display = 'block';
+        chips.innerHTML = keys.map(function (bank) {
+          return '<button type="button" class="chip" data-quick-pwd="' + escapeHtml(bank) + '">🔑 ' + escapeHtml(bank) + '</button>';
+        }).join('');
+      } else {
+        wrap.style.display = 'none';
+      }
+
+      openModal('modalPdfPassword');
+      setTimeout(function () { $('inputPdfPassword').focus(); }, 100);
+    }
+
+    async function submitPdfPassword(customPwd) {
+      if (!pendingPdf) return;
+      const pwd = typeof customPwd === 'string' ? customPwd : $('inputPdfPassword').value;
+      if (!pwd) {
+        $('pdfPwdError').textContent = 'Vui lòng nhập mật khẩu.';
+        $('pdfPwdError').style.display = 'block';
+        return;
+      }
+
+      setBanner('Đang giải mã PDF...', 'info');
+      try {
+        const text = await extractPdfTextWithPassword(pendingPdf.rawBytes, pwd);
+        setBanner('');
+        closeModal('modalPdfPassword');
+
+        const detectedBank = detectBankFromText(text);
+        if ($('chkSavePdfPwd').checked) {
+          const chosen = $('selectSavePwdBank').value;
+          const bankToSave = chosen === 'AUTO' ? detectedBank : chosen;
+          savedPasswords[bankToSave] = pwd;
+          savePasswords();
+          showToast('Đã mở khóa & lưu mật khẩu ' + bankToSave, 'success');
+        } else {
+          showToast('Đã mở khóa file PDF', 'success');
+        }
+
+        openReviewWithText(text, detectedBank);
+      } catch (err) {
+        setBanner('');
+        const isPwdErr = err && (err.name === 'PasswordException' || String(err.message || '').toLowerCase().includes('password'));
+        if (isPwdErr) {
+          $('pdfPwdError').textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+          $('pdfPwdError').style.display = 'block';
+        } else {
+          closeModal('modalPdfPassword');
+          setBanner('Lỗi giải mã PDF: ' + (err && err.message ? err.message : String(err)), 'error');
+        }
+      }
+    }
+
+    // ---------- Statement Parsers ----------
+    function parseAmountToken(token) {
+      if (!token) return null;
+      const cleaned = token.replace(/[^\d.,]/g, '');
+      if (!cleaned) return null;
+      // Handle 1,890,000 or 1.890.000 or 1,890,000.00
+      let normalized = cleaned;
+      if (/^\d{1,3}(,\d{3})+(\.\d{2})?$/.test(cleaned)) {
+        normalized = cleaned.replace(/,/g, '').split('.')[0];
+      } else if (/^\d{1,3}(\.\d{3})+(,\d{2})?$/.test(cleaned)) {
+        normalized = cleaned.replace(/\./g, '').split(',')[0];
+      } else {
+        normalized = cleaned.replace(/[,.]/g, '');
+      }
+      const val = parseInt(normalized, 10);
+      return Number.isFinite(val) ? val : null;
+    }
+
+    function extractAllAmounts(line) {
+      const matches = line.match(/\b\d{1,3}(?:[,.]\d{3})+(?:\.\d{2})?\b/g) || [];
+      return matches.map(parseAmountToken).filter(function (v) { return v !== null && v > 0; });
+    }
+
+    // --- Shinhan Bank Section-Based Parser ---
+    function parseShinhanStatement(rawText) {
+      const lines = rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      const results = [];
+      let section = 'NONE';
+
+      for (const line of lines) {
+        const low = line.toLowerCase();
+
+        // Stop reading at Important Notes / How to Pay
+        if (/important\s+notes|l.?u\s+ý|how\s+to\s+pay|cách\s+th.?c\s+thanh\s+toán/.test(low)) {
+          section = 'STOP';
+          continue;
+        }
+        if (section === 'STOP') continue;
+
+        // Detect Section Headers (tolerant to # font corruption)
+        if (/transaction\s+details|chi\s+ti.?t\s+giao\s+d.?ch/.test(low)) {
+          section = 'TRANSACTION';
+          continue;
+        }
+        if (/^tr.?\s+góp|\/\s*installment|\binstallment\b/.test(low) && !/0%\s+installment/.test(low)) {
+          section = 'INSTALLMENT';
+          continue;
+        }
+        if (/flexi-?cash|ti.?n\s+m.?t\s+linh\s+ho.?t/.test(low)) {
+          section = 'FLEXI_CASH';
+          continue;
+        }
+        if (/^phí\s*\/|\/\s*fees\b|^fees\b/.test(low)) {
+          section = 'FEES';
+          continue;
+        }
+        if (/^lãi\s*\/|\/\s*interest\b|^interest\b/.test(low)) {
+          section = 'INTEREST';
+          continue;
+        }
+        if (/thanh\s+toán\s*\/|\/\s*payments\b|^payments\b/.test(low)) {
+          section = 'PAYMENTS';
+          continue;
+        }
+
+        // Skip table headers, sub-totals, card numbers
+        if (
+          /sub-?total|trong\s+k.?\/|transaction\s+date|post\s+date|merchant|repayment\s+amount|payment\s+date|amount\s*\(vnd\)|primary\s+visa|primary\s+master|credit\s+card|\d{4}-\d{2}xx-xxxx-\d{4}/i.test(line)
+        ) {
+          continue;
+        }
+
+        // Parse PAYMENTS section (always excluded)
+        if (section === 'PAYMENTS') {
+          const mPay = line.match(/^(\d{2}[-/]\d{2}[-/]\d{4})\s+([\d,.-]+)$/);
+          if (mPay) {
+            const amt = parseAmountToken(mPay[2]);
+            if (amt > 0) {
+              results.push({
+                id: uid(),
+                type: 'expense',
+                name: 'Thanh toán thẻ Shinhan',
+                amount: amt,
+                bank: 'Shinhan',
+                date: mPay[1],
+                term: '',
+                note: '',
+                included: false,
+                excludeReason: 'Loại: Thanh toán thẻ'
+              });
+            }
+          }
+          continue;
+        }
+
+        // Parse INSTALLMENT / FLEXI_CASH section
+        if (section === 'INSTALLMENT' || section === 'FLEXI_CASH') {
+          const mInst = line.match(/^(\d{2}[-/]\d{2}[-/]\d{4})\s+(.+)$/);
+          if (mInst) {
+            const date = mInst[1];
+            const rest = mInst[2];
+            const amounts = extractAllAmounts(rest);
+            if (amounts.length > 0) {
+              // Last column is Repayment Amount (this month)
+              const monthlyAmount = amounts[amounts.length - 1];
+              // Clean merchant name (everything before VND or first big amount)
+              let name = rest.split(/\bVND\b|\bUSD\b|\d{1,3}(?:,\d{3})+/)[0].trim();
+              if (!name) name = section === 'FLEXI_CASH' ? 'Flexi-Cash' : 'Trả góp Shinhan';
+
+              // Try to infer term (X/Y) & original principal note
+              let term = '';
+              let note = '';
+              if (amounts.length >= 3) {
+                const origPrincipal = amounts[0];
+                const remPrincipal = amounts[1];
+                const monthlyPrincipal = amounts[2];
+                if (origPrincipal > monthlyAmount) {
+                  note = 'Đã loại gốc ' + formatMoney(origPrincipal);
+                }
+                if (monthlyPrincipal > 0 && origPrincipal >= monthlyPrincipal) {
+                  const totalTerms = Math.round(origPrincipal / monthlyPrincipal);
+                  const paidTerms = Math.round((origPrincipal - remPrincipal) / monthlyPrincipal);
+                  if (totalTerms > 1 && totalTerms <= 60 && paidTerms >= 1 && paidTerms <= totalTerms) {
+                    term = 'Kỳ ' + paidTerms + '/' + totalTerms;
+                  }
+                }
+              }
+
+              results.push({
+                id: uid(),
+                type: 'installment',
+                name: name,
+                amount: monthlyAmount,
+                bank: 'Shinhan',
+                date: date,
+                term: term,
+                note: note,
+                included: true,
+                excludeReason: ''
+              });
+            }
+          }
+          continue;
+        }
+
+        // Parse FEES / INTEREST section (often no date)
+        if (section === 'FEES' || section === 'INTEREST') {
+          const mFee = line.match(/^(.+?)\s+(\d{1,3}(?:,\d{3})+)$/);
+          if (mFee) {
+            const amt = parseAmountToken(mFee[2]);
+            const name = mFee[1].trim();
+            if (amt > 0 && name.length > 2 && !/^chi\s+ti.?t|details$/i.test(name)) {
+              results.push({
+                id: uid(),
+                type: 'expense',
+                name: name,
+                amount: amt,
+                bank: 'Shinhan',
+                date: '',
+                term: '',
+                note: section === 'FEES' ? 'Phí thẻ' : 'Lãi suất',
+                included: true,
+                excludeReason: ''
+              });
+            }
+          }
+          continue;
+        }
+
+        // Parse TRANSACTION section (or fallback if header missed)
+        const mTx = line.match(/^(\d{2}[-/]\d{2}[-/]\d{4})\s+(\d{2}[-/]\d{2}[-/]\d{4})\s+(.+)$/);
+        if (mTx) {
+          const date = mTx[1];
+          const rest = mTx[3];
+          const amounts = extractAllAmounts(rest);
+          if (amounts.length > 0) {
+            const amount = amounts[amounts.length - 1];
+            // Clean merchant name: remove country/city and currency/amount tail
+            let name = rest
+              .split(/\bVN\/|\bUS\/|\bSG\/|\bGB\/|\bJP\/|\bKR\/|\bVND\b|\bUSD\b/i)[0]
+              .trim();
+            if (!name) {
+              name = rest.replace(/\d{1,3}(?:,\d{3})+.*$/, '').trim();
+            }
+
+            const isCredit = /-\s*$|\bCR\b|REFUND|HOAN TIEN|CASHBACK|PAYMENT\s*-?\s*THANK/i.test(rest);
+            const isPrincipal = /CHUYEN\s+DOI\s+TRA\s+GOP|IPP\s+CONVERSION|PRINCIPAL/i.test(rest);
+
+            results.push({
+              id: uid(),
+              type: 'expense',
+              name: name || 'Giao dịch Shinhan',
+              amount: amount,
+              bank: 'Shinhan',
+              date: date,
+              term: '',
+              note: '',
+              included: !(isCredit || isPrincipal),
+              excludeReason: isCredit ? 'Loại: Hoàn tiền / Thanh toán' : (isPrincipal ? 'Loại: Tiền gốc trả góp' : '')
+            });
+          }
+        }
+      }
+
+      return results;
+    }
+
+    // --- Standard Chartered Parser ---
+    function parseStandardCharteredStatement(rawText) {
+      const lines = rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      const results = [];
+      let inInstallmentSummary = false;
+
+      const paymentRegex = /\b(PAYMENT\s+REC'?D|PYMT\s+RECD|PAYMENT\s+RECEIVED|ONLINE\s+PAYMENT|IBANKING\s+PAYMENT|PAYMENT\s*-\s*THANK\s*YOU|AUTOPAY|GIRO|DIRECT\s+DEBIT|THANH\s+TOAN\s+THE)\b/i;
+      const refundRegex = /\b(CASHBACK|REFUND|REVERSAL|CREDIT\s+ADJUSTMENT|HOAN\s+TIEN)\b/i;
+      const principalRegex = /\b(PRINCIPAL|UNBILLED|IPP\s+CONVERSION|FLEXI\s*PAY\s+CONVERSION|CHUYEN\s+DOI\s+TRA\s+GOP|INSTALMENT\s+PRINCIPAL|INSTALLMENT\s+PRINCIPAL)\b/i;
+      const installmentRegex = /\b(IPP|0%\s*INSTAL?MENT|INSTAL?MENT|FLEXI\s*PAY|TRA\s+GOP|TRẢ\s+GÓP|EASY\s*PAY)\b|\b(\d{1,2})\s*\/\s*(\d{1,2})\b/i;
+
+      for (const line of lines) {
+        const low = line.toLowerCase();
+
+        // Detect installment summary table at end of statement to avoid duplicates
+        if (/instal?ment\s+summary|thông\s+tin\s+trả\s+góp|summary\s+of\s+instal?ment/.test(low)) {
+          inInstallmentSummary = true;
+          continue;
+        }
+
+        // Skip obvious non-transaction lines
+        if (/previous\s+balance|new\s+balance|minimum\s+payment|credit\s+limit|available\s+credit|statement\s+date|payment\s+due|sub-?total|total\s+amount/i.test(low)) {
+          continue;
+        }
+
+        // Match lines starting with a date (e.g., 12/11, 12/11/2026, 12 Nov, 12-11-2026)
+        const mDate = line.match(/^(\d{2}[/-]\d{2}(?:[/-]\d{2,4})?|\d{1,2}\s+[A-Za-z]{3}(?:\s+\d{2,4})?)\s+(?:(\d{2}[/-]\d{2}(?:[/-]\d{2,4})?|\d{1,2}\s+[A-Za-z]{3}(?:\s+\d{2,4})?)\s+)?(.+)$/);
+        if (!mDate) continue;
+
+        const date = mDate[1];
+        const rest = mDate[3];
+        const amounts = extractAllAmounts(rest);
+        if (amounts.length === 0) continue;
+
+        // Determine amount: if installment line has multiple numbers, pick the monthly amount (usually last or smallest reasonable)
+        let amount = amounts[amounts.length - 1];
+        let note = '';
+
+        const isPayment = paymentRegex.test(rest);
+        const isCR = /\bCR\b\s*$|-\s*$|\(\s*[\d,.]+\s*\)/.test(rest);
+        const isRefund = refundRegex.test(rest);
+        const isPrincipal = principalRegex.test(rest);
+        const isInst = !isPayment && !isPrincipal && installmentRegex.test(rest);
+
+        // Extract term like 03/12 or 3/6
+        let term = '';
+        const mTerm = rest.match(/\b(0?[1-9]|1[0-9]|2[0-4]|3[0-6])\s*\/\s*(0?[2-9]|1[0-9]|2[0-4]|3[0-6])\b/);
+        if (mTerm) {
+          const cur = parseInt(mTerm[1], 10);
+          const tot = parseInt(mTerm[2], 10);
+          if (cur <= tot && tot >= 2) {
+            term = 'Kỳ ' + cur + '/' + tot;
+          }
+        }
+
+        if (isInst && amounts.length >= 2) {
+          // If first amount is much larger than last amount, treat first as principal
+          if (amounts[0] > amounts[amounts.length - 1] * 1.5) {
+            note = 'Đã loại gốc ' + formatMoney(amounts[0]);
+            amount = amounts[amounts.length - 1];
+          }
+        }
+
+        let name = rest
+          .replace(/\bVND\b/gi, '')
+          .replace(/\bCR\b\s*$/i, '')
+          .replace(/\(?-?\d{1,3}(?:[,.]\d{3})+(?:\.\d{2})?\)?\s*$/g, '')
+          .trim();
+        if (!name) name = 'Giao dịch Standard Chartered';
+
+        let included = true;
+        let excludeReason = '';
+
+        if (inInstallmentSummary) {
+          included = false;
+          excludeReason = 'Loại: Bảng tóm tắt trả góp';
+        } else if (isPayment) {
+          included = false;
+          excludeReason = 'Loại: Thanh toán thẻ';
+        } else if (isPrincipal) {
+          included = false;
+          excludeReason = 'Loại: Tiền gốc trả góp';
+        } else if (isCR || isRefund) {
+          included = false;
+          excludeReason = 'Loại: Hoàn tiền / CR';
+        }
+
+        results.push({
+          id: uid(),
+          type: isInst ? 'installment' : 'expense',
+          name: name,
+          amount: amount,
+          bank: 'Standard Chartered',
+          date: date,
+          term: isInst ? term : '',
+          note: note,
+          included: included,
+          excludeReason: excludeReason
+        });
+      }
+
+      // Pair Matching: exclude original positive purchase if matching CR/conversion or installment total (M * Y) exists
+      const excludedAmounts = new Set(
+        results.filter(function (r) { return !r.included; }).map(function (r) { return r.amount; })
+      );
+      const instEstimatedOriginals = new Set();
+      for (const r of results) {
+        if (r.type === 'installment' && r.term) {
+          const m = r.term.match(/\/(\d+)/);
+          if (m) {
+            instEstimatedOriginals.add(r.amount * parseInt(m[1], 10));
+          }
+        }
+      }
+
+      for (const r of results) {
+        if (r.included && r.type === 'expense') {
+          if (excludedAmounts.has(r.amount) && r.amount >= 500000) {
+            r.included = false;
+            r.excludeReason = 'Loại: Khớp giao dịch hoàn / gốc';
+          } else if (instEstimatedOriginals.has(r.amount)) {
+            r.included = false;
+            r.excludeReason = 'Loại: Tiền gốc trả góp (khớp M×kỳ)';
+          }
+        }
+      }
+
+      return results;
+    }
+
+    function parseStatementByBank(rawText, bankChoice) {
+      const bank = bankChoice === 'AUTO' ? detectBankFromText(rawText) : bankChoice;
+      const items = bank === 'Shinhan'
+        ? parseShinhanStatement(rawText)
+        : parseStandardCharteredStatement(rawText);
+      return { bank: bank, items: items };
+    }
+
+    // ---------- Review Modal ----------
+    function openReviewWithText(rawText, bankChoice) {
+      const parsed = parseStatementByBank(rawText, bankChoice || 'AUTO');
+      reviewState = {
+        rawText: rawText,
+        bank: parsed.bank,
+        filter: 'ALL',
+        items: parsed.items
+      };
+      $('reviewBankSelect').value = reviewState.bank;
+      $('reviewRawBox').textContent = rawText || '(Không có nội dung text)';
+      $('reviewRawBox').classList.remove('show');
+      renderReviewModal();
+      openModal('modalReview');
+    }
+
+    function renderReviewModal() {
+      const incItems = reviewState.items.filter(function (i) { return i.included; });
+      const excItems = reviewState.items.filter(function (i) { return !i.included; });
+      const incSum = incItems.reduce(function (s, i) { return s + i.amount; }, 0);
+
+      $('reviewStatInc').textContent = 'Sẽ cộng: ' + incItems.length + ' (' + formatMoney(incSum) + ')';
+      $('reviewStatExc').textContent = 'Đã tự loại: ' + excItems.length;
+
+      document.querySelectorAll('#reviewFilterChips .chip').forEach(function (c) {
+        c.classList.toggle('active', c.dataset.reviewFilter === reviewState.filter);
+      });
+
+      const list = reviewState.items.filter(function (item) {
+        if (reviewState.filter === 'INCLUDED') return item.included;
+        if (reviewState.filter === 'EXCLUDED') return !item.included;
+        return true;
+      });
+
+      const container = $('reviewList');
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state" style="padding:24px 12px;">' +
+            '<div class="empty-title">Không tìm thấy giao dịch phù hợp</div>' +
+            '<div class="empty-desc">Thử đổi Bộ lọc ngân hàng ở trên hoặc bấm "Xem text thô" để kiểm tra.</div>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(function (item) {
+        const typeLabel = item.type === 'installment' ? 'Trả góp ⇄' : 'Chi tiêu ⇄';
+        const tags = [];
+        if (item.term) tags.push('<span class="tag tag-term">' + escapeHtml(item.term) + '</span>');
+        if (item.date) tags.push('<span>' + escapeHtml(item.date) + '</span>');
+        if (item.note) tags.push('<span class="tag tag-note">ℹ ' + escapeHtml(item.note) + '</span>');
+        if (!item.included && item.excludeReason) {
+          tags.push('<span class="tag tag-note">' + escapeHtml(item.excludeReason) + '</span>');
+        }
+
+        return (
+          '<div class="review-item' + (item.included ? '' : ' excluded') + '">' +
+            '<input type="checkbox" class="tx-check" data-review-action="toggle" data-id="' + escapeHtml(item.id) + '"' + (item.included ? ' checked' : '') + ' />' +
+            '<div class="tx-body">' +
+              '<div class="tx-row1">' +
+                '<div class="tx-name">' + escapeHtml(item.name) + '</div>' +
+                '<div class="tx-amount">' + formatMoney(item.amount) + '</div>' +
+              '</div>' +
+              '<div class="tx-row2">' +
+                '<div class="tx-meta">' + tags.join('') + '</div>' +
+                '<button type="button" class="review-swap-btn" data-review-action="swap" data-id="' + escapeHtml(item.id) + '">' + typeLabel + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // ---------- Password Manager UI ----------
+    function renderPasswordManager() {
+      const container = $('savedPasswordsList');
+      const keys = Object.keys(savedPasswords);
+      if (keys.length === 0) {
+        container.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);padding:8px 0;">Chưa có mật khẩu nào được lưu.</div>';
+        return;
+      }
+      container.innerHTML = keys.map(function (bank) {
+        return (
+          '<div class="pwd-item" data-pwd-row="' + escapeHtml(bank) + '">' +
+            '<div>' +
+              '<div class="pwd-bank">' + escapeHtml(bank) + '</div>' +
+              '<div class="pwd-val" data-pwd-masked="1">••••••••</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;">' +
+              '<button type="button" class="btn btn-sm" data-pm-action="reveal" data-bank="' + escapeHtml(bank) + '">👁</button>' +
+              '<button type="button" class="btn btn-sm" data-pm-action="delete" data-bank="' + escapeHtml(bank) + '" style="color:var(--danger);">Xóa</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // ---------- Export Zalo Text (NO date, NO bank name) ----------
+    function buildExportText() {
+      const t = getTotals();
+      const includeExcluded = $('chkExportExcluded').checked;
+      const lineSep = '━━━━━━━━━━━━━━';
+
+      const out = [];
+      out.push('📊 TỔNG KẾT CHI TIÊU');
+      out.push(lineSep);
+      out.push('• Thu nhập: ' + formatMoney(state.income));
+      out.push('• Trả góp: ' + formatMoney(t.inst));
+      out.push('• Chi tiêu: ' + formatMoney(t.exp));
+      out.push('• Cố định: ' + formatMoney(t.fix));
+      out.push('• Tổng chi: ' + formatMoney(t.totalSpent));
+      out.push(lineSep);
+      out.push((t.remaining >= 0 ? '✅ CÒN LẠI: ' : '⚠️ ÂM: ') + formatMoney(t.remaining));
+
+      if (exportMode === 'summary') {
+        return out.join('\n');
+      }
+
+      const sections = [
+        { type: 'installment', title: '📌 TRẢ GÓP', total: t.inst },
+        { type: 'expense', title: '🛒 CHI TIÊU', total: t.exp },
+        { type: 'fixed', title: '🏠 CỐ ĐỊNH', total: t.fix }
+      ];
+
+      for (const sec of sections) {
+        const activeList = state.items.filter(function (i) { return i.type === sec.type && i.included; });
+        if (activeList.length === 0) continue;
+
+        out.push('');
+        out.push(sec.title + ' (' + formatMoney(sec.total) + ')');
+        activeList.forEach(function (item, idx) {
+          const termPart = item.term ? ' (' + item.term + ')' : '';
+          if (exportMode === 'compact') {
+            out.push((idx + 1) + '. ' + item.name + termPart + ': ' + formatMoney(item.amount));
+          } else {
+            out.push((idx + 1) + '. ' + item.name + termPart);
+            out.push('   ↳ ' + formatMoney(item.amount));
+          }
+        });
+      }
+
+      if (includeExcluded) {
+        const excList = state.items.filter(function (i) { return !i.included; });
+        if (excList.length > 0) {
+          out.push('');
+          out.push('🚫 KHÔNG TÍNH (' + excList.length + ' khoản)');
+          excList.forEach(function (item, idx) {
+            const termPart = item.term ? ' (' + item.term + ')' : '';
+            if (exportMode === 'compact') {
+              out.push((idx + 1) + '. ' + item.name + termPart + ': ' + formatMoney(item.amount));
+            } else {
+              out.push((idx + 1) + '. ' + item.name + termPart);
+              out.push('   ↳ ' + formatMoney(item.amount));
+            }
+          });
+        }
+      }
+
+      return out.join('\n');
+    }
+
+    function renderExportPreview() {
+      document.querySelectorAll('#exportModeChips .chip').forEach(function (c) {
+        c.classList.toggle('active', c.dataset.exportMode === exportMode);
+      });
+      $('exportPreview').textContent = buildExportText();
+      $('btnShareText').style.display = navigator.share ? 'inline-flex' : 'none';
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ---------- Event Wiring ----------
+    function bindEvents() {
+      // Close modal buttons & backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      $('btnCloseBanner').addEventListener('click', function () {
+        setBanner('');
+      });
+
+      // Topbar buttons
+      $('btnPickPdf').addEventListener('click', function () {
+        $('pdfFileInput').value = '';
+        $('pdfFileInput').click();
+      });
+
+      $('pdfFileInput').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) handlePdfFile(file);
+      });
+
+      $('btnPasteText').addEventListener('click', function () {
+        $('pasteTextArea').value = '';
+        openModal('modalPasteText');
+      });
+
+      $('btnParsePastedText').addEventListener('click', function () {
+        const txt = $('pasteTextArea').value.trim();
+        if (!txt) {
+          showToast('Vui lòng dán nội dung sao kê trước', 'error');
+          return;
+        }
+        closeModal('modalPasteText');
+        openReviewWithText(txt, $('pasteBankSelect').value);
+      });
+
+      $('btnOpenPasswords').addEventListener('click', function () {
+        renderPasswordManager();
+        openModal('modalPasswordManager');
+      });
+
+      $('btnOpenExport').addEventListener('click', function () {
+        renderExportPreview();
+        openModal('modalExport');
+      });
+
+      $('btnNewMonth').addEventListener('click', function () {
+        openModal('modalNewMonth');
+      });
+
+      $('btnConfirmNewMonth').addEventListener('click', function () {
+        state.items = state.items.filter(function (i) { return i.type === 'fixed'; });
+        saveState();
+        renderAll();
+        closeModal('modalNewMonth');
+        showToast('Đã chuyển sang tháng mới (giữ Chi cố định & Mật khẩu)', 'success');
+      });
+
+      // Summary toggle & income edit
+      $('btnToggleSummary').addEventListener('click', function () {
+        state.summaryCollapsed = !state.summaryCollapsed;
+        saveState();
+        renderAll();
+      });
+
+      $('btnEditIncome').addEventListener('click', function () {
+        $('inputIncome').value = state.income > 0 ? state.income.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+        openModal('modalIncome');
+        setTimeout(function () { $('inputIncome').focus(); }, 100);
+      });
+
+      $('btnSaveIncome').addEventListener('click', function () {
+        state.income = parseMoneyInput($('inputIncome').value);
+        saveState();
+        renderAll();
+        closeModal('modalIncome');
+        showToast('Đã cập nhật thu nhập', 'success');
+      });
+
+      // Tabs & mini-stats switching
+      $('tabsBar').addEventListener('click', function (e) {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderAll();
+      });
+
+      $('summaryStrip').addEventListener('click', function (e) {
+        const btn = e.target.closest('.mini-stat');
+        if (!btn) return;
+        state.activeTab = btn.dataset.switchTab;
+        saveState();
+        renderAll();
+      });
+
+      // Bank filter chips
+      $('bankFilterChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        state.bankFilter = chip.dataset.bankFilter;
+        renderAll();
+      });
+
+      // Main list delegation (checkbox toggle & delete)
+      $('mainList').addEventListener('click', function (e) {
+        const delBtn = e.target.closest('[data-action="delete-item"]');
+        if (delBtn) {
+          const id = delBtn.dataset.id;
+          state.items = state.items.filter(function (i) { return i.id !== id; });
+          saveState();
+          renderAll();
+          showToast('Đã xóa khoản chi');
+        }
+      });
+
+      $('mainList').addEventListener('change', function (e) {
+        const chk = e.target.closest('[data-action="toggle-item"]');
+        if (!chk) return;
+        const id = chk.dataset.id;
+        const item = state.items.find(function (i) { return i.id === id; });
+        if (item) {
+          item.included = chk.checked;
+          saveState();
+          renderAll();
+        }
+      });
+
+      // FAB Add Item
+      function syncAddFormFields() {
+        const t = $('addItemType').value;
+        $('addTermWrap').style.display = t === 'installment' ? 'block' : 'none';
+        $('addBankWrap').style.display = t === 'fixed' ? 'none' : 'block';
+      }
+
+      $('btnFabAdd').addEventListener('click', function () {
+        $('addItemType').value = state.activeTab;
+        $('addItemName').value = '';
+        $('addItemAmount').value = '';
+        $('addItemTerm').value = '';
+        $('addItemBank').value = 'Nhập tay';
+        syncAddFormFields();
+        openModal('modalAddItem');
+        setTimeout(function () { $('addItemName').focus(); }, 100);
+      });
+
+      $('addItemType').addEventListener('change', syncAddFormFields);
+
+      $('btnSaveNewItem').addEventListener('click', function () {
+        const type = $('addItemType').value;
+        const name = $('addItemName').value.trim();
+        const amount = parseMoneyInput($('addItemAmount').value);
+        if (!name || amount <= 0) {
+          showToast('Vui lòng nhập tên và số tiền hợp lệ', 'error');
+          return;
+        }
+        state.items.unshift({
+          id: uid(),
+          type: type,
+          name: name,
+          amount: amount,
+          bank: type === 'fixed' ? '' : $('addItemBank').value,
+          date: '',
+          term: type === 'installment' ? $('addItemTerm').value.trim() : '',
+          note: '',
+          included: true
+        });
+        state.activeTab = type;
+        saveState();
+        renderAll();
+        closeModal('modalAddItem');
+        showToast('Đã thêm khoản chi', 'success');
+      });
+
+      // PDF Password Modal
+      $('btnTogglePdfPwd').addEventListener('click', function () {
+        const inp = $('inputPdfPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('chkSavePdfPwd').addEventListener('change', function (e) {
+        $('savePwdBankWrap').style.display = e.target.checked ? 'block' : 'none';
+      });
+
+      $('quickSavedPwdChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('[data-quick-pwd]');
+        if (!chip) return;
+        const bank = chip.dataset.quickPwd;
+        if (savedPasswords[bank]) {
+          submitPdfPassword(savedPasswords[bank]);
+        }
+      });
+
+      $('btnSubmitPdfPassword').addEventListener('click', function () {
+        submitPdfPassword();
+      });
+
+      $('inputPdfPassword').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') submitPdfPassword();
+      });
+
+      // Password Manager Modal
+      $('pmBankSelect').addEventListener('change', function (e) {
+        $('pmCustomBankWrap').style.display = e.target.value === 'CUSTOM' ? 'block' : 'none';
+      });
+
+      $('btnSaveBankPassword').addEventListener('click', function () {
+        const sel = $('pmBankSelect').value;
+        const bank = sel === 'CUSTOM' ? $('pmCustomBankInput').value.trim() : sel;
+        const pwd = $('pmPasswordInput').value.trim();
+        if (!bank || !pwd) {
+          showToast('Vui lòng nhập đủ tên ngân hàng và mật khẩu', 'error');
+          return;
+        }
+        savedPasswords[bank] = pwd;
+        savePasswords();
+        $('pmPasswordInput').value = '';
+        $('pmCustomBankInput').value = '';
+        renderPasswordManager();
+        showToast('Đã lưu mật khẩu cho ' + bank, 'success');
+      });
+
+      $('savedPasswordsList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-pm-action]');
+        if (!btn) return;
+        const bank = btn.dataset.bank;
+        const action = btn.dataset.pmAction;
+        if (action === 'delete') {
+          delete savedPasswords[bank];
+          savePasswords();
+          renderPasswordManager();
+          showToast('Đã xóa mật khẩu ' + bank);
+        } else if (action === 'reveal') {
+          const row = btn.closest('.pwd-item');
+          const valEl = row ? row.querySelector('.pwd-val') : null;
+          if (!valEl) return;
+          if (valEl.dataset.pwdMasked === '1') {
+            valEl.textContent = savedPasswords[bank] || '';
+            valEl.dataset.pwdMasked = '0';
+          } else {
+            valEl.textContent = '••••••••';
+            valEl.dataset.pwdMasked = '1';
+          }
+        }
+      });
+
+      // Review Modal Events
+      $('reviewBankSelect').addEventListener('change', function (e) {
+        const parsed = parseStatementByBank(reviewState.rawText, e.target.value);
+        reviewState.bank = parsed.bank;
+        reviewState.items = parsed.items;
+        renderReviewModal();
+      });
+
+      $('btnToggleRawText').addEventListener('click', function () {
+        $('reviewRawBox').classList.toggle('show');
+      });
+
+      $('btnCopyRawText').addEventListener('click', async function () {
+        const ok = await copyTextSafe(reviewState.rawText);
+        showToast(ok ? 'Đã sao chép text thô PDF' : 'Không sao chép được', ok ? 'success' : 'error');
+      });
+
+      $('reviewFilterChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        reviewState.filter = chip.dataset.reviewFilter;
+        renderReviewModal();
+      });
+
+      $('reviewList').addEventListener('change', function (e) {
+        const chk = e.target.closest('[data-review-action="toggle"]');
+        if (!chk) return;
+        const item = reviewState.items.find(function (i) { return i.id === chk.dataset.id; });
+        if (item) {
+          item.included = chk.checked;
+          renderReviewModal();
+        }
+      });
+
+      $('reviewList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-review-action="swap"]');
+        if (!btn) return;
+        const item = reviewState.items.find(function (i) { return i.id === btn.dataset.id; });
+        if (item) {
+          item.type = item.type === 'installment' ? 'expense' : 'installment';
+          renderReviewModal();
+        }
+      });
+
+      $('btnImportReview').addEventListener('click', function () {
+        const toSave = reviewState.items.filter(function (i) { return i.included; });
+        if (toSave.length === 0) {
+          showToast('Chưa có khoản nào được chọn để lưu', 'error');
+          return;
+        }
+        for (const it of toSave) {
+          state.items.push({
+            id: uid(),
+            type: it.type,
+            name: it.name,
+            amount: it.amount,
+            bank: it.bank,
+            date: it.date,
+            term: it.term,
+            note: it.note,
+            included: true
+          });
+        }
+        saveState();
+        renderAll();
+        closeModal('modalReview');
+        showToast('Đã lưu ' + toSave.length + ' khoản từ sao kê ' + reviewState.bank, 'success');
+      });
+
+      // Export Zalo Modal Events
+      $('exportModeChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        exportMode = chip.dataset.exportMode;
+        renderExportPreview();
+      });
+
+      $('chkExportExcluded').addEventListener('change', renderExportPreview);
+
+      $('btnCopyZalo').addEventListener('click', async function () {
+        const ok = await copyTextSafe(buildExportText());
+        showToast(ok ? 'Đã copy! Dán trực tiếp vào Zalo' : 'Không sao chép được', ok ? 'success' : 'error');
+      });
+
+      $('btnDownloadTxt').addEventListener('click', function () {
+        const txt = buildExportText();
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const now = new Date();
+        const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+        a.href = url;
+        a.download = 'chi-tieu-' + ym + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải file .txt', 'success');
+      });
+
+      $('btnShareText').addEventListener('click', async function () {
+        if (!navigator.share) return;
+        try {
+          await navigator.share({ title: 'Tổng kết chi tiêu', text: buildExportText() });
+        } catch (e) {
+          // User cancelled share
+        }
+      });
+    }
+
+    // ---------- Init ----------
+    try {
+      loadStorage();
+      bindEvents();
+      renderPasswordBadge();
+      renderAll();
+    } catch (e) {
+      console.error('Init error:', e);
+      setBanner('Lỗi khởi tạo ứng dụng: ' + e.message, 'error');
+    }
+  })();
+  </script>
+</body>
+</html>
