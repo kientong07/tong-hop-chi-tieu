@@ -1,4 +1,5 @@
-const CACHE_NAME = 'chi-tieu-pwa-v1';
+const APP_VERSION = 'v1.0.0';
+const CACHE_NAME = 'chi-tieu-pwa-' + APP_VERSION;
 const ASSETS = [
   './',
   './index.html',
@@ -21,6 +22,12 @@ self.addEventListener('activate', (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
