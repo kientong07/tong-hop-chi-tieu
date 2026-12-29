@@ -89,21 +89,69 @@
     }
 
     .ver-pill {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: #94A3B8;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 1px 5px;
-      border-radius: 6px;
+      color: #E2E8F0;
+      background: rgba(59, 130, 246, 0.26);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 2px 6px;
+      border-radius: 7px;
       cursor: pointer;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.1px;
       line-height: 1.3;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
     }
 
     .ver-pill:active {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(59, 130, 246, 0.45);
       color: #FFFFFF;
+    }
+
+    .ver-pill .upd-icon {
+      display: inline-block;
+      font-size: 10px;
+    }
+
+    .ver-pill.checking .upd-icon {
+      animation: spin360 0.8s linear infinite;
+    }
+
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .update-banner {
+      display: none;
+      flex-shrink: 0;
+      background: #EFF6FF;
+      border-bottom: 1px solid #93C5FD;
+      color: #1E3A8A;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .update-banner.show {
+      display: flex;
+    }
+
+    .update-banner-btn {
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .topbar-actions {
@@ -980,7 +1028,7 @@
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
-      <div class="brand">💰 Chi Tiêu <button type="button" class="ver-pill" id="btnVersion" title="Kiểm tra cập nhật">v1.0.1</button></div>
+      <div class="brand">💰 Chi Tiêu <button type="button" class="ver-pill" id="btnCheckUpdate" title="Kiểm tra cập nhật"><span class="upd-icon">🔄</span><span id="verText">v1.0.2</span></button></div>
       <div class="topbar-actions">
         <button type="button" class="top-btn primary" id="btnPickPdf">+ PDF</button>
         <button type="button" class="top-btn icon-only" id="btnPasteText" title="Dán text sao kê">📋</button>
@@ -992,6 +1040,12 @@
       </div>
       <input type="file" id="pdfFileInput" class="hidden-input" accept="application/pdf,.pdf" />
     </header>
+
+    <!-- Auto Update Banner -->
+    <div class="update-banner" id="updateBanner">
+      <span id="updateBannerText">🎉 Có phiên bản mới!</span>
+      <button type="button" class="update-banner-btn" id="btnApplyUpdate">Cập nhật ngay</button>
+    </div>
 
     <!-- Compact Summary -->
     <section class="summary-wrap">
@@ -1338,7 +1392,7 @@
   (function () {
     'use strict';
 
-    const APP_VERSION = 'v1.0.1';
+    const APP_VERSION = 'v1.0.2';
     const STATE_KEY = 'monthly_expense_tracker_v3';
     const PWD_KEY = 'pdf_bank_passwords_v1';
 
@@ -2822,26 +2876,92 @@
     }
 
     var swReg = null;
-    var verEl = $('btnVersion');
-    if (verEl) {
-      verEl.textContent = APP_VERSION;
-      verEl.addEventListener('click', async function () {
-        showToast('Phiên bản ' + APP_VERSION + ' — Đang kiểm tra cập nhật...');
+    var isCheckingUpdate = false;
+    var btnCheckUpdate = $('btnCheckUpdate');
+    var verTextEl = $('verText');
+    var updateBannerEl = $('updateBanner');
+    var updateBannerTextEl = $('updateBannerText');
+    var btnApplyUpdate = $('btnApplyUpdate');
+
+    if (verTextEl) verTextEl.textContent = APP_VERSION;
+
+    async function applyAppUpdate(newVerLabel) {
+      showToast('Đang tải phiên bản ' + (newVerLabel || 'mới') + '...', 'success');
+      try {
+        if ('caches' in window) {
+          var cacheKeys = await caches.keys();
+          await Promise.all(cacheKeys.map(function (k) { return caches.delete(k); }));
+        }
         if (swReg) {
-          try {
-            await swReg.update();
-            if (swReg.waiting) {
-              swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
-              showToast('Có bản mới! Đang tải lại...', 'success');
-              return;
-            }
-          } catch (e) {
-            console.warn('SW update check failed:', e);
+          await swReg.update().catch(function () {});
+          if (swReg.waiting) {
+            swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
         }
-        setTimeout(function () {
+      } catch (e) {
+        console.warn('Clear cache error:', e);
+      }
+      setTimeout(function () {
+        window.location.reload();
+      }, 350);
+    }
+
+    async function checkForAppUpdate(isManual) {
+      if (isCheckingUpdate) return;
+      if (!navigator.onLine) {
+        if (isManual) showToast('Không có kết nối mạng để kiểm tra', 'error');
+        return;
+      }
+
+      isCheckingUpdate = true;
+      if (btnCheckUpdate) btnCheckUpdate.classList.add('checking');
+      if (isManual) showToast('Đang kiểm tra bản mới...');
+
+      try {
+        var remoteVer = null;
+        var res = await fetch('./index.html?nocache=' + Date.now(), { cache: 'no-store' });
+        if (res && res.ok) {
+          var htmlText = await res.text();
+          var mVer = htmlText.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+          if (mVer) remoteVer = mVer[1];
+        }
+
+        if (swReg) {
+          await swReg.update().catch(function () {});
+        }
+
+        var hasNewVer = Boolean(remoteVer && remoteVer !== APP_VERSION);
+        var hasWaitingSw = Boolean(swReg && swReg.waiting);
+
+        if (hasNewVer || hasWaitingSw) {
+          var label = remoteVer || 'mới';
+          if (isManual) {
+            await applyAppUpdate(label);
+          } else if (updateBannerEl && updateBannerTextEl) {
+            updateBannerTextEl.textContent = '🎉 Có bản cập nhật mới (' + label + ')';
+            updateBannerEl.classList.add('show');
+          }
+        } else if (isManual) {
           showToast('Đang dùng bản mới nhất (' + APP_VERSION + ')', 'success');
-        }, 700);
+        }
+      } catch (err) {
+        console.warn('Check update failed:', err);
+        if (isManual) showToast('Không kiểm tra được cập nhật, thử lại sau', 'error');
+      } finally {
+        isCheckingUpdate = false;
+        if (btnCheckUpdate) btnCheckUpdate.classList.remove('checking');
+      }
+    }
+
+    if (btnCheckUpdate) {
+      btnCheckUpdate.addEventListener('click', function () {
+        checkForAppUpdate(true);
+      });
+    }
+
+    if (btnApplyUpdate) {
+      btnApplyUpdate.addEventListener('click', function () {
+        applyAppUpdate('');
       });
     }
 
@@ -2861,14 +2981,21 @@
             if (!newWorker) return;
             newWorker.addEventListener('statechange', function () {
               if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                newWorker.postMessage({ type: 'SKIP_WAITING' });
-                showToast('Đang cập nhật phiên bản mới...', 'success');
+                if (updateBannerEl && updateBannerTextEl) {
+                  updateBannerTextEl.textContent = '🎉 Có bản cập nhật mới!';
+                  updateBannerEl.classList.add('show');
+                }
               }
             });
           });
         }).catch(function (err) {
           console.warn('SW register failed:', err);
         });
+
+        // Silent background check shortly after startup
+        setTimeout(function () {
+          checkForAppUpdate(false);
+        }, 1500);
       });
     }
   })();
